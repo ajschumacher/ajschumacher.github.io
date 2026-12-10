@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pokerd",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["serve.py", "8765", "--no-browser"],
+      "port": 8765
+    }
+  ]
+}

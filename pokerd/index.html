@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pokerd — No-Limit Hold'em Trainer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
+  <!-- If a host serves this folder as /pokerd instead of /pokerd/, keep css/ and js/ resolving inside the folder. -->
+  <script>if (!/(\/|\.html?)$/i.test(location.pathname)) document.head.appendChild(Object.assign(document.createElement('base'), { href: location.pathname + '/' }));</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo">♠</span> pokerd <small>NLHE trainer</small></div>
+    <nav class="tabs">
+      <button data-v="train">🎯 Train</button>
+      <button data-v="play">🃏 Play</button>
+      <button data-v="learn">📖 Learn</button>
+      <button data-v="progress">📊 Progress</button>
+    </nav>
+    <div class="topstats" id="hdr-stats"></div>
+  </header>
+  <main id="app"></main>
+  <noscript>pokerd needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
