@@ -1,0 +1,196 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="/styles/csshake.min.css">
+    <link rel="stylesheet" type="text/css" href="/styles/zenburn.css">
+    <link rel="stylesheet" type="text/css" href="/styles/planspace.css">
+    <title>The hot hand reality</title>
+  </head>
+  <body>
+    <article>
+<h1>The hot hand reality</h1>
+<p class="date">Monday December 14, 2026</p>
+<p>If you flip a coin three times and then estimate the probability of
+getting heads following heads, the expected value of that estimate is
+only 42%, not 50%. The <a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy">gambler's fallacy</a> is still a fallacy, but
+successes and failures aren't evenly distributed. Missing this led
+<a href="https://www.sciencedirect.com/science/article/abs/pii/0010028585900106" title="The hot hand in basketball: On the misperception of random sequences">Tversky</a> to incorrectly call the hot hand in basketball a fallacy.
+In fact, some players do shoot better (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2450479" title="A Cold Shower for the Hot Hand Fallacy: Robust Evidence that Belief in the Hot Hand is Justified (see page 18)">as much as +9%</a>) when
+they're “hot.”</p>
+<p>Here's an example of the kind of distribution issue at play here: Say
+50% of people are rural and vote no, while 50% are urban and vote yes.
+If cities are just 10% of the land and you sample a small area, then
+90% of the time you'll find 0% of people vote yes, and 10% of the time
+you'll find 100% of people vote yes. The expected value of your
+estimator is 10%, even though 50% of people in the land vote yes.</p>
+<p>This kind of “clumping” happens in streaks because a success is
+immediately another trial, while a failure has to wait for another
+streak: failures spread themselves out, while successes can be close
+together.</p>
+<hr />
+<h2>More detail</h2>
+<p>“The hot hand in basketball” refers to a player being more likely to
+make a shot after making one or more prior shots, or generally to have
+some stretches of time with higher probability of making shots
+compared to lower probabilities in other periods.</p>
+<p>Gilovich, Vallone, and Tversky had a <a href="https://www.sciencedirect.com/science/article/abs/pii/0010028585900106" title="The hot hand in basketball: On the misperception of random sequences">1985 paper</a> arguing that there
+is no hot hand in basketball, saying that people's belief in the hot
+hand comes from cognitive bias. (I read about this first in
+<a href="/2011/12/17/selections-from-and-thoughts-on/" title="Selections from and thoughts on Thinking, Fast and Slow"><em>Thinking, Fast and Slow</em></a>.)</p>
+<p>But apparently the 1985 paper was just part of Tversky and Kahneman's
+contributions to the replication crisis. The hot hand is a real effect
+of non-negligible size.</p>
+<p>I read about this in <a href="https://avehtari.github.io/Bayesian-Workflow/"><em>Bayesian Workflow</em></a> (section 10.5), where the
+main point is that things can be tricky and you should confirm
+everything works the way you think by simulating data with a
+generative process and confirming your analysis recovers parameters of
+interest.</p>
+<p>I agree, but also: this hot hand stuff is just so darn weird that I
+had to think about it for a while.</p>
+<p>The original debunking of Tversky's 1985 debunking is a Miller and
+Sanjurjo <a href="https://www.econometricsociety.org/publications/econometrica/2018/11/01/surprised-hot-hand-fallacy-truth-law-small-numbers" title="Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers">2018 paper</a>.</p>
+<p>The issue is this: You want to estimate the probability of a success
+after <em>k</em> successes. So you take an ordered finite sample of binary
+outcomes and find the fraction of successes after every sequence of
+<em>k</em> successes in your sample. This seems reasonable, but it is a
+biased estimator: it is biased down, and in some cases it's biased
+down by <em>a lot</em>.</p>
+<p>This graph from the 2018 paper is great:</p>
+<p><img alt="graph" src="graph.png" /></p>
+<p>I ran my own simulations for a while and eventually realized all you
+need is this graph. This graph rewards study.</p>
+<p>Notice that for small enough “number of shots,” the estimator is
+perfect. It's easy to see why for the case of p=0.5, n=2, k=1. Using H
+(heads) for success and T (tails) for failure, there are four
+possibilities:</p>
+<ul>
+<li>TT (n/a)</li>
+<li>TH (n/a)</li>
+<li>HT (0 successes after success / 1 trial after a success)</li>
+<li>HH (1/1)</li>
+</ul>
+<p>Half the cases have no trials after a success, so we ignore them. You
+have to have an initial success, and then you have 50/50 odds of
+getting a success in position two. And this works for other cases as
+well, like n=3, k=2: you only evaluate cases with initial HH, so it's
+just the final outcome you're using. (These estimates will be very
+<em>noisy</em> in that you'll always get 100% or 0%, but in expectation
+they're correct.)</p>
+<p>So why does the expected proportion dive so precipitously?</p>
+<p>Miller and Sanjurjo say that the downward bias can be decomposed into
+two factors:</p>
+<ul>
+<li>sampling-without-replacement</li>
+<li>streak overlap</li>
+</ul>
+<p>I believe the first of these is basically incorrect as a useful
+explanation, and the second is pretty good but not perfect.</p>
+<p>They say that sampling-without-replacement is the full explanation for
+the k=1 (“streak” of one) case. The story is that once you have a
+sample, it has a particular number of successes, so the probability of
+success <em>after</em> a success is lowered because you know one of the
+successes is “used up” already.</p>
+<p>This isn't quite wrong, as far as it goes, if you are willing to agree
+that it makes sense to talk about things <em>given a specific number of
+successes in your sample.</em> But you shouldn't agree. Conditioning on
+that is weird. Before you run the experiment, you don't have a fixed
+number of successes. Consider the case when <em>p</em> is always 0.5: At any
+point in the data collection process, <em>p=0.5</em> and nothing else,
+regardless of what's come before. Trying to use
+sampling-without-replacement as an “explanation” here feels like (but
+isn't <em>quite</em>) invoking the gambler's fallacy as an explanation, as if
+it wasn't a fallacy.</p>
+<p>Don't worry: betting on reversion to the mean won't win you millions
+in finite chunks of data any more than it will in an unbroken stream
+of data.</p>
+<p>Miller and Sanjurjo's second explanation, streak overlap, notes
+basically that it's much easier to find a second streak of three if
+you already have a streak of three, so you're likely to find “clumps”
+of streaks. This isn't wrong, but it also applies to “streaks” of one
+(contrary to their presentation) so I don't think “overlap” is really
+a complete characterization.</p>
+<p>Consider the p=0.5, n=3, k=1 case:</p>
+<ul>
+<li>TTT (n/a)</li>
+<li>TTH (n/a)</li>
+<li>HTT (0/1)</li>
+<li>THT (0/1)</li>
+<li>HTH (0/1)</li>
+<li>THH (1/1)</li>
+<li>HHT (1/2)</li>
+<li>HHH (2/2)</li>
+</ul>
+<p>As before, throw out the cases with no trials after a success - we're
+doing rejection sampling, say.</p>
+<p>The issue is that the expected proportion here is (3*0 + 2*1 + 1*1/2)
+/ 6 ≈ 42%, which is not 50%.</p>
+<p>But notice that half the trials after a success come from just a third
+of the possible patterns, and further that if we averaged over trials
+(positions after success) rather than rates (from length-three data)
+everything would be fine: 4 / 8 = 0.5.</p>
+<p>I conclude that the problem (and the whole problem) is this uneven
+distribution of trials-after-a-success across possible finite samples.</p>
+<p>You could go wrong in the <em>other</em> direction if you said something like
+“I don't want noisy estimates, so I'll only consider data where there
+are a larger number of trials-after-a-success.” In the case here, if
+we required two trials-after-success in our n=3 data, the incorrect
+estimate would be 75% by either averaging approach. Maybe this is more
+obviously wrong, since it's clear that success breeds success, or at
+least, success breeds more trials.</p>
+<p>A way of thinking about this that feels related to Miller and
+Sanjurjo's first explanation, about sampling-without-replacement, is
+that any streak has to end. (It could also run into the end of the
+data, but that's rare, especially as the data gets longer.) This gets
+at the related nature of distribution of trials and successes: It
+isn't just that trials clump, it's that trials clump <em>because of</em>
+success, and failures <em>can't</em> clump because failure itself spreads
+them out.</p>
+<p>I'll not get deeply into how to avoid the bias problem here, but the
+simplest ways seem to be either to (a) count only <em>initial</em> streaks
+(so if we're looking for trials after length-2 streaks in THHHH, we
+only find one, rather than two) or (b) gather data until you have a
+pre-specified number of streaks, rather than just a pre-specified
+number of shots.</p>
+<p>In any event, I find this to be a really fascinating case of a thing
+that is not really so complicated and yet is really quite tricky to
+think about, and, as the publication record shows, easy to get wrong.</p>    </article>
+    <footer id="contact">
+      <hr />
+<p>If you sign up, I'll send you an email update at most monthly with new stuff.</p>
+<iframe src="https://planspace.substack.com/embed" width="100%" frameborder="0" scrolling="no"></iframe>
+<p><a id="back_link2" href="/">This site</a> also has <a href="/rss.xml">RSS</a>. You can connect with <a id="aaron_link2" href="/aaron/">me</a> via <a href="https://twitter.com/planarrowspace">Twitter</a>, <a href="https://www.linkedin.com/in/ajschumacher">LinkedIn</a>, <a href="https://github.com/ajschumacher">GitHub</a>, and <a href="mailto:aaron@planspace.org">email</a>.</p>
+
+      <hr />
+    </footer>
+
+<!-- my weird stuff -->
+<script src="/scripts/planspace.js"></script>
+
+<!-- syntax highlighting -->
+<script src="/scripts/highlight.pack.js"></script>
+<script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZBQMHT77F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EZBQMHT77F');
+</script>
+
+<!-- Disqus comments -->
+<div id="disqus_thread"></div>
+<script type="text/javascript">
+  var disqus_shortname = 'planspace';
+  (function() {
+    var dsq = document.createElement('script');
+    dsq.type = 'text/javascript'; dsq.async = true;
+    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+  })();
+</script>
+
+  </body>
+</html>
