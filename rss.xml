@@ -7,6 +7,213 @@
     <language>en-us</language>
     <atom:link href="http://planspace.org/rss.xml" rel="self" type="application/rss+xml" />
 <item>
+<title>Bayesian Workflow, chapter ten</title>
+<description><![CDATA[
+
+<p><a href="/20261023-bayesian_workflow_chapter_one/" title="Bayesian Workflow, chapter one">Book club</a> continues! This is the scientific workflow chapter in
+the Bayesian workflow book. It identifies problems including but not
+at all limited to p-hacking, and tries to imagine a world where
+everybody thinks things through and stops making mistakes. I was
+interested in their idea that there could be something like <a href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean</a>
+for science: a structured way of specifying the reasoning and evidence
+of scientific work. (It would be nice to see this kind of thing beyond
+science too!)</p>
+<p><img alt="cover" src="cover.png"></p>
+<hr>
+<ul>
+<li>Part 2: Statistical workflow<ul>
+<li>Chapter 10: Statistical inference and scientific inference<ul>
+<li>10.1: Science as iteration between modeling, data
+   collection, and data analysis<ul>
+<li>Degenerate analyses</li>
+<li>Proofs and estimations<ul>
+<li>Scurvy as an example</li>
+<li>Transparency and peer review</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>10.2: A virtuous tangle<ul>
+<li>Explicit strategies for justification.</li>
+<li>Indirect strategies for justification.</li>
+</ul>
+</li>
+<li>10.3: Software assisted workflow</li>
+<li>10.4: The replication crisis and its connection to multiple
+   levels of variation</li>
+<li>10.5: Simulated-data experimentation as virtual replication<ul>
+<li><a href="/20261214-hot_hand_reality/" title="The hot hand reality">The hot hand in basketball</a></li>
+<li>Beauty and sex ratio</li>
+<li>Analogy of simulation experiments to preregistration
+   and scientific replication</li>
+</ul>
+</li>
+<li>10.6: Exercises</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<blockquote>
+<p>We wish for a statistics that credibly serves scientific goals
+instead of the too-common substitution of statistical goals for
+scientific ones. We don’t know yet exactly how to achieve this. But
+in this chapter we outline some ideas. (page 175)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>Such analyses could be called scientifically degenerate, in the
+sense that they are statistically valid but lack the essential
+quality of scientific relevance. (page 176)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>The widespread practice of conditioning on “attention checks” in
+psychology and related fields is an important example of this
+degeneracy in the wild (<a href="https://www.jstor.org/stable/26598780" title="How Conditioning on Posttreatment Variables Can Ruin Your Experiment and What to Do about It">Montgomery, Nyhan, and Torres 2018</a>).
+(page 176)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>Another common example of a degenerate analysis is of this kind, the
+misreporting of control estimates as causal eﬀects (<a href="https://pubmed.ncbi.nlm.nih.gov/23371353/" title="The table 2 fallacy: presenting and interpreting confounder and modifier coefficients">Westreich and
+Greenland 2013</a>). (page 176) "Table 2 Fallacy,"</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>Degenerate analyses sometimes arise because estimators are merely
+rhetorically or intuitively, but not logically, connected to goals
+and data in ways other than choice of predictors. One example is the
+so-called “hot hand” phenomenon in sports, discussed in Section
+10.5. The hot hand is the idea that athletes experience streaks of
+high and low performance during play. An early statistical study of
+shooting in basketball failed to find evidence for the hot hand and
+concluded that the belief was a fallacy arising from flaws in human
+reasoning (Gilovich, Vallone, and Tversky 1985). Despite some
+published criticisms of that work, the view that there was no hot
+hand persisted within academic psychology and economics until Miller
+and Sanjurjo (2018) showed that the streak estimator used by
+Gilovich, Vallone, and Tversky (1985) was systematically biased by
+selection. That earlier paper had no derivation or evaluation of the
+statistical properties of its procedure; it was merely justified by
+intuition. Once a proper estimator was derived using a generative
+model, evidence of the hot hand was found in the original data. This
+all sounds complicated. But there is a clear and generalizable
+lesson: Nearly thirty years of confusion could have been avoided had
+the original researchers simply conducted a simulation study of
+their own estimator. (page 177)</p>
+</blockquote>
+<p>I wrote a whole separate post about the <a href="/20261214-hot_hand_reality/" title="The hot hand reality">hot hand</a> issue.</p>
+<hr>
+<blockquote>
+<p>The degenerate hot hand and methylation analyses are reproducible
+and replicable. They look like science, but they lack any formal
+connection between a generative model of the phenomenon and the
+statistical approach. (page 177)</p>
+</blockquote>
+<p>The methylation stuff is also a selection issue, I believe, about
+which data makes it into the analysis: for methylation sites, there's
+a "filter" based on whether a site is "conserved."</p>
+<hr>
+<blockquote>
+<p>We could pile up more examples. Social network permutation
+procedures fail to solve the problem that inspired them (<a href="https://link.springer.com/article/10.1007/s00265-022-03254-x" title="Common permutation methods in animal social network analysis do not control for non-independence">Hart et
+al. 2022</a>). Baseline adjustments and other variable constructions
+routinely cause more problems than they solve (<a href="https://pubmed.ncbi.nlm.nih.gov/15987729/" title="When is baseline adjustment useful in analyses of change? An example with education and cognitive change">Glymour et al.
+2005</a>). What these real examples have in common is a failure to
+transparently connect scientific goals to statistical procedures.
+(page 177)</p>
+</blockquote>
+<p>The baseline adjustment thing is related to <a href="https://en.wikipedia.org/wiki/Lord%27s_paradox">Lord's paradox</a>.</p>
+<p>Another related thing: <a href="https://www.jstor.org/stable/2983064" title="Spurious Correlation and the Fallacy of the Ratio Standard Revisited">Kronmal 1993</a> on how ratios can cause all
+kinds of problems.</p>
+<p>And: <a href="https://nsmn1.uh.edu/dgraur/niv/themostdangerousequation.pdf">The Most Dangerous Equation</a> on how increased variation with
+small sample sizes leads to errors like thinking making schools small
+will make them better.</p>
+<hr>
+<blockquote>
+<p>Mathematicians have developed frameworks for proof workflow and
+visualization. A complete proof can be visualized as a directed
+network of steps (lemmas and assumptions) engendered by proof
+calculi. This allows it to be studied, completed, and checked in a
+distributed but structurally coherent way. The programming language
+Lean (Lean Focused Research Organization 2024) can assist with the
+formal definition of each step, as well as the justifications
+required to move among them. The framework demands logical
+documentation for each definition and claim. A tool like Blueprint
+(Massot 2024) can visualize the proof as a directed network and
+facilitate navigation and inspection. This assists in constructing
+and completing the proof. And just as important, it helps others
+examine and check the proof. (page 178)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>We are making a distinction between statistical workflow and its
+virtuous result, a tangle (Cartwright et al. 2023) of concepts that
+form a coherent and reliable scientific project. The graph of this
+analysis does not imply a workflow. Instead it conveys logical and
+computational dependence, not necessarily indicating a temporal
+order. (page 179)</p>
+</blockquote>
+<p>A graph of scientific reasoning/modeling/argument.</p>
+<hr>
+<blockquote>
+<p>What we have in mind goes well beyond constructing and visualizing
+pipelines. (page 181)</p>
+</blockquote>
+<p>This is about what they have in mind for software, where they mostly
+are wishing there were good software tools for scientific workflow.</p>
+<hr>
+<blockquote>
+<p>Statistical methods should be integrated into research in a way that
+reliably and honestly addresses scientific goals. (page 182)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>A standard mode of inference in biological, behavioral, and social
+science is to establish points of agreement using statistical
+significance. But this approach fails in a world in which
+measurements are noisy, and eﬀects are small: selection on
+statistical significance leads to eﬀect sizes that can be
+drastically overestimated (Gelman and Carlin 2014). The current
+replication crisis in some areas of science arises in part from the
+ill eﬀects of null hypothesis significance testing being used to
+study small eﬀects with noisy data (Gelman 2018c), and various
+intuitions about measurement and bias are wrong (Loken and Gelman
+2017). In such settings, apparent success comes easily, but genuine
+results require a more serious connection between theory,
+measurement, and data. Given that those appropriate models for data
+are not known, it is important to move among diﬀerent modeling
+possibilities in a scientifically principled and transparent way.
+(page 182)</p>
+</blockquote>
+<hr>
+<blockquote>
+<p>The original authors of these papers could have saved all of us a
+lot of trouble by simulating 1000 replications of their experiments
+on the computer, either before or after they conducted the actual
+studies. It’s too late for them, but not too late for you to do this
+for your next modeling and analysis problem. (pages 187-188)</p>
+</blockquote>
+<p>The two papers here are the hot hand fallacy one and the
+pretty-people-have-more-daughters one.</p>
+<hr>
+<blockquote>
+<p>Thinking about eﬀect sizes and their variation, all sorts of things,
+also seeing if the proposed analysis can recover parameters of
+interest from the simulated data, which is what’s often called
+“power analysis” although we prefer the more general term “design
+analysis.” (pages 188-189)</p>
+</blockquote>
+<p>Here they're talking about how they like pre-registration largely
+because it makes you think things through in advance.</p>    
+    ]]></description>
+<link>http://planspace.org/20261215-bayesian_workflow_chapter_ten/</link>
+<guid>http://planspace.org/20261215-bayesian_workflow_chapter_ten/</guid>
+<pubDate>Tue, 15 Dec 2026 12:00:00 -0500</pubDate>
+</item>
+<item>
 <title>The hot hand reality</title>
 <description><![CDATA[
 
@@ -2578,81 +2785,6 @@ has a <a href="https://planspace.org/pavement/">documenting web site</a>. The <a
 <link>http://planspace.org/20260908-pavement_plots/</link>
 <guid>http://planspace.org/20260908-pavement_plots/</guid>
 <pubDate>Tue, 08 Sep 2026 12:00:00 -0500</pubDate>
-</item>
-<item>
-<title>(Audio) The Man from the Future, by Bhattacharya</title>
-<description><![CDATA[
-
-<p>It's amazing how long this <a href="https://wwnorton.com/books/the-man-from-the-future">book</a> can go without mentioning von
-Neumann. Indeed, it seems to have been published with two different
-subtitles: one has “the visionary life of John von Neumann,” while the
-other has <em>ideas</em> instead of <em>life.</em> The <em>ideas</em> subtitle is more
-representative. It is very interesting.</p>
-<p>The author will stop at nothing to emphasize how smart von Neumann
-was. I am convinced, of course. So why did he not do anything quite so
-excellent as Einstein or Gödel? I suspect it may be to do with his
-having been rather too rich, and also (possibly in connection) that he
-spent too much time working on military things, often in secret. For
-whatever reason, it seems he didn't stick to things quite the way
-Einstein did.</p>
-<p>I hadn't known that von Neumann was responsible for the ol'
-zero-is-the-empty-set construction, or that he's responsible for the
-quantification of utility based on gambling (in Theory of Games and
-Economic Behavior). He also seems to have been a sort of early example
-of techno-concern for the future along the lines of <a href="/20260721-more_everything_forever_by_becker/">More Everything
-Forever</a>, with his reproducing probes and so on. I think there was
-also a decent intro to <a href="https://www.quantamagazine.org/in-hilbert-space-all-things-are-quantumly-possible-20260826/">Hilbert spaces</a> in there.</p>
-<p>An interesting detail has von Neumann's second wife Klára (Klári)
-writing the first code with a real subroutine, for the ENIAC just as
-it was converted to run stored programs, doing Monte Carlo with
-<a href="https://en.wikipedia.org/wiki/Nicholas_Metropolis">Metropolis</a>. Neat!</p>
-<p><img alt="cover" src="cover.jpg"></p>
-<hr>
-<blockquote>
-<p>“...mathematics is the foundation of all exact knowledge of natural
-phenomena.” (Hilbert)</p>
-</blockquote>
-<p>I re-found this one <a href="https://en.wikiquote.org/wiki/David_Hilbert">and found another</a>. Oh Hilbert! You know he
-wrote a geometry book? Hadn't been formal enough for him!</p>
-<hr>
-<p>I was fascinated to learn about Emil du Bois-Reymond's “Die sieben
-Welträtsel” (seven world-riddles) of which he said "Ignoramus et
-ignorabimus" — "we do not know and we will not know." It was maybe
-just three that were "ignorabimus," but anyway the interesting point
-here is that Hilbert hated it, saying "Wir müssen wissen. Wir werden
-wissen." (We must know. We will know.) In the book this is largely
-setting up that Gödel was proving Hilbert wrong, but the whole thing
-is interesting to me because I've had related thoughts. In my <a href="https://github.com/ajschumacher/ajschumacher.github.io/issues/264">shabby
-notes</a> I even (quite by coincidence) used a list of seven.</p>
-<hr>
-<p>Interesting stuff on Heisenberg's matrix mechanics... Apparently
-Heisenberg didn't even know what matrices are and sort of invented
-them in order to make his theory? He had to have Born tell him about
-matrices?</p>
-<p>So Heisenberg uncertainty is non-commutativity of position and
-momentum matrices (operators)... I think Ellenberg has a nice toy
-example of this in his <em>Shape</em>...</p>
-<p>So does Hilbert’s spectral theorem actually do spectra of atoms?!
-Eigenfunctions/values of Heisenberg matrices? It seems <em>yes,</em> but I
-don't have a complete handle on it yet...</p>
-<hr>
-<blockquote>
-<p>“If people do not believe that mathematics is simple, it is only
-because they do not realize how complicated life is.” (von Neumann)</p>
-</blockquote>
-<p>I <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Von_Neumann/quotations/">re-found</a> that quote, together with another one:</p>
-<blockquote>
-<p>“In mathematics you don't understand things. You just get used to
-them.” (von Neumann)</p>
-</blockquote>
-<p>Surely you're <a href="https://wist.info/von-neumann-john/44309/">joking</a>, Mr. von Neumann? But I suppose he was
-something of a “shut up and calculate” <a href="/20250601-what_is_real_by_becker/">quantum</a> guy... And the guy
-whose broken “proof” arguably set back thought on quantum foundations
-for quite some time.</p>    
-    ]]></description>
-<link>http://planspace.org/20260907-man_from_the_future_by_bhattacharya/</link>
-<guid>http://planspace.org/20260907-man_from_the_future_by_bhattacharya/</guid>
-<pubDate>Mon, 07 Sep 2026 12:00:00 -0500</pubDate>
 </item>
   </channel>
 </rss>

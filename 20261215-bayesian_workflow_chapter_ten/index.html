@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="/styles/csshake.min.css">
+    <link rel="stylesheet" type="text/css" href="/styles/zenburn.css">
+    <link rel="stylesheet" type="text/css" href="/styles/planspace.css">
+    <title>Bayesian Workflow, chapter ten</title>
+  </head>
+  <body>
+    <article>
+<h1>Bayesian Workflow, chapter ten</h1>
+<p class="date">Tuesday December 15, 2026</p>
+<p><a href="/20261023-bayesian_workflow_chapter_one/" title="Bayesian Workflow, chapter one">Book club</a> continues! This is the scientific workflow chapter in
+the Bayesian workflow book. It identifies problems including but not
+at all limited to p-hacking, and tries to imagine a world where
+everybody thinks things through and stops making mistakes. I was
+interested in their idea that there could be something like <a href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean</a>
+for science: a structured way of specifying the reasoning and evidence
+of scientific work. (It would be nice to see this kind of thing beyond
+science too!)</p>
+<p><img alt="cover" src="cover.png" /></p>
+<hr />
+<ul>
+<li>Part 2: Statistical workflow<ul>
+<li>Chapter 10: Statistical inference and scientific inference<ul>
+<li>10.1: Science as iteration between modeling, data
+   collection, and data analysis<ul>
+<li>Degenerate analyses</li>
+<li>Proofs and estimations<ul>
+<li>Scurvy as an example</li>
+<li>Transparency and peer review</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>10.2: A virtuous tangle<ul>
+<li>Explicit strategies for justification.</li>
+<li>Indirect strategies for justification.</li>
+</ul>
+</li>
+<li>10.3: Software assisted workflow</li>
+<li>10.4: The replication crisis and its connection to multiple
+   levels of variation</li>
+<li>10.5: Simulated-data experimentation as virtual replication<ul>
+<li><a href="/20261214-hot_hand_reality/" title="The hot hand reality">The hot hand in basketball</a></li>
+<li>Beauty and sex ratio</li>
+<li>Analogy of simulation experiments to preregistration
+   and scientific replication</li>
+</ul>
+</li>
+<li>10.6: Exercises</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p>We wish for a statistics that credibly serves scientific goals
+instead of the too-common substitution of statistical goals for
+scientific ones. We don’t know yet exactly how to achieve this. But
+in this chapter we outline some ideas. (page 175)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>Such analyses could be called scientifically degenerate, in the
+sense that they are statistically valid but lack the essential
+quality of scientific relevance. (page 176)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>The widespread practice of conditioning on “attention checks” in
+psychology and related fields is an important example of this
+degeneracy in the wild (<a href="https://www.jstor.org/stable/26598780" title="How Conditioning on Posttreatment Variables Can Ruin Your Experiment and What to Do about It">Montgomery, Nyhan, and Torres 2018</a>).
+(page 176)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>Another common example of a degenerate analysis is of this kind, the
+misreporting of control estimates as causal eﬀects (<a href="https://pubmed.ncbi.nlm.nih.gov/23371353/" title="The table 2 fallacy: presenting and interpreting confounder and modifier coefficients">Westreich and
+Greenland 2013</a>). (page 176) "Table 2 Fallacy,"</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>Degenerate analyses sometimes arise because estimators are merely
+rhetorically or intuitively, but not logically, connected to goals
+and data in ways other than choice of predictors. One example is the
+so-called “hot hand” phenomenon in sports, discussed in Section
+10.5. The hot hand is the idea that athletes experience streaks of
+high and low performance during play. An early statistical study of
+shooting in basketball failed to find evidence for the hot hand and
+concluded that the belief was a fallacy arising from flaws in human
+reasoning (Gilovich, Vallone, and Tversky 1985). Despite some
+published criticisms of that work, the view that there was no hot
+hand persisted within academic psychology and economics until Miller
+and Sanjurjo (2018) showed that the streak estimator used by
+Gilovich, Vallone, and Tversky (1985) was systematically biased by
+selection. That earlier paper had no derivation or evaluation of the
+statistical properties of its procedure; it was merely justified by
+intuition. Once a proper estimator was derived using a generative
+model, evidence of the hot hand was found in the original data. This
+all sounds complicated. But there is a clear and generalizable
+lesson: Nearly thirty years of confusion could have been avoided had
+the original researchers simply conducted a simulation study of
+their own estimator. (page 177)</p>
+</blockquote>
+<p>I wrote a whole separate post about the <a href="/20261214-hot_hand_reality/" title="The hot hand reality">hot hand</a> issue.</p>
+<hr />
+<blockquote>
+<p>The degenerate hot hand and methylation analyses are reproducible
+and replicable. They look like science, but they lack any formal
+connection between a generative model of the phenomenon and the
+statistical approach. (page 177)</p>
+</blockquote>
+<p>The methylation stuff is also a selection issue, I believe, about
+which data makes it into the analysis: for methylation sites, there's
+a "filter" based on whether a site is "conserved."</p>
+<hr />
+<blockquote>
+<p>We could pile up more examples. Social network permutation
+procedures fail to solve the problem that inspired them (<a href="https://link.springer.com/article/10.1007/s00265-022-03254-x" title="Common permutation methods in animal social network analysis do not control for non-independence">Hart et
+al. 2022</a>). Baseline adjustments and other variable constructions
+routinely cause more problems than they solve (<a href="https://pubmed.ncbi.nlm.nih.gov/15987729/" title="When is baseline adjustment useful in analyses of change? An example with education and cognitive change">Glymour et al.
+2005</a>). What these real examples have in common is a failure to
+transparently connect scientific goals to statistical procedures.
+(page 177)</p>
+</blockquote>
+<p>The baseline adjustment thing is related to <a href="https://en.wikipedia.org/wiki/Lord%27s_paradox">Lord's paradox</a>.</p>
+<p>Another related thing: <a href="https://www.jstor.org/stable/2983064" title="Spurious Correlation and the Fallacy of the Ratio Standard Revisited">Kronmal 1993</a> on how ratios can cause all
+kinds of problems.</p>
+<p>And: <a href="https://nsmn1.uh.edu/dgraur/niv/themostdangerousequation.pdf">The Most Dangerous Equation</a> on how increased variation with
+small sample sizes leads to errors like thinking making schools small
+will make them better.</p>
+<hr />
+<blockquote>
+<p>Mathematicians have developed frameworks for proof workflow and
+visualization. A complete proof can be visualized as a directed
+network of steps (lemmas and assumptions) engendered by proof
+calculi. This allows it to be studied, completed, and checked in a
+distributed but structurally coherent way. The programming language
+Lean (Lean Focused Research Organization 2024) can assist with the
+formal definition of each step, as well as the justifications
+required to move among them. The framework demands logical
+documentation for each definition and claim. A tool like Blueprint
+(Massot 2024) can visualize the proof as a directed network and
+facilitate navigation and inspection. This assists in constructing
+and completing the proof. And just as important, it helps others
+examine and check the proof. (page 178)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>We are making a distinction between statistical workflow and its
+virtuous result, a tangle (Cartwright et al. 2023) of concepts that
+form a coherent and reliable scientific project. The graph of this
+analysis does not imply a workflow. Instead it conveys logical and
+computational dependence, not necessarily indicating a temporal
+order. (page 179)</p>
+</blockquote>
+<p>A graph of scientific reasoning/modeling/argument.</p>
+<hr />
+<blockquote>
+<p>What we have in mind goes well beyond constructing and visualizing
+pipelines. (page 181)</p>
+</blockquote>
+<p>This is about what they have in mind for software, where they mostly
+are wishing there were good software tools for scientific workflow.</p>
+<hr />
+<blockquote>
+<p>Statistical methods should be integrated into research in a way that
+reliably and honestly addresses scientific goals. (page 182)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>A standard mode of inference in biological, behavioral, and social
+science is to establish points of agreement using statistical
+significance. But this approach fails in a world in which
+measurements are noisy, and eﬀects are small: selection on
+statistical significance leads to eﬀect sizes that can be
+drastically overestimated (Gelman and Carlin 2014). The current
+replication crisis in some areas of science arises in part from the
+ill eﬀects of null hypothesis significance testing being used to
+study small eﬀects with noisy data (Gelman 2018c), and various
+intuitions about measurement and bias are wrong (Loken and Gelman
+2017). In such settings, apparent success comes easily, but genuine
+results require a more serious connection between theory,
+measurement, and data. Given that those appropriate models for data
+are not known, it is important to move among diﬀerent modeling
+possibilities in a scientifically principled and transparent way.
+(page 182)</p>
+</blockquote>
+<hr />
+<blockquote>
+<p>The original authors of these papers could have saved all of us a
+lot of trouble by simulating 1000 replications of their experiments
+on the computer, either before or after they conducted the actual
+studies. It’s too late for them, but not too late for you to do this
+for your next modeling and analysis problem. (pages 187-188)</p>
+</blockquote>
+<p>The two papers here are the hot hand fallacy one and the
+pretty-people-have-more-daughters one.</p>
+<hr />
+<blockquote>
+<p>Thinking about eﬀect sizes and their variation, all sorts of things,
+also seeing if the proposed analysis can recover parameters of
+interest from the simulated data, which is what’s often called
+“power analysis” although we prefer the more general term “design
+analysis.” (pages 188-189)</p>
+</blockquote>
+<p>Here they're talking about how they like pre-registration largely
+because it makes you think things through in advance.</p>    </article>
+    <footer id="contact">
+      <hr />
+<p>If you sign up, I'll send you an email update at most monthly with new stuff.</p>
+<iframe src="https://planspace.substack.com/embed" width="100%" frameborder="0" scrolling="no"></iframe>
+<p><a id="back_link2" href="/">This site</a> also has <a href="/rss.xml">RSS</a>. You can connect with <a id="aaron_link2" href="/aaron/">me</a> via <a href="https://twitter.com/planarrowspace">Twitter</a>, <a href="https://www.linkedin.com/in/ajschumacher">LinkedIn</a>, <a href="https://github.com/ajschumacher">GitHub</a>, and <a href="mailto:aaron@planspace.org">email</a>.</p>
+
+      <hr />
+    </footer>
+
+<!-- my weird stuff -->
+<script src="/scripts/planspace.js"></script>
+
+<!-- syntax highlighting -->
+<script src="/scripts/highlight.pack.js"></script>
+<script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZBQMHT77F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EZBQMHT77F');
+</script>
+
+<!-- Disqus comments -->
+<div id="disqus_thread"></div>
+<script type="text/javascript">
+  var disqus_shortname = 'planspace';
+  (function() {
+    var dsq = document.createElement('script');
+    dsq.type = 'text/javascript'; dsq.async = true;
+    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+  })();
+</script>
+
+  </body>
+</html>
