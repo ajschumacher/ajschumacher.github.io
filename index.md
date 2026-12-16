@@ -22,6 +22,7 @@ If you sign up, I'll send you an email update at most monthly with new stuff.
 
 Here's the big list of everything:
 
+ * 2026-12-16: [(Audio) Six Math Essentials, by Tao](/20261216-six_math_essentials/)
  * 2026-12-15: [Bayesian Workflow, chapter ten](/20261215-bayesian_workflow_chapter_ten/)
  * 2026-12-14: [The hot hand reality](/20261214-hot_hand_reality/)
  * 2026-12-10: [(Audio) I Contain Multitudes, by Yong](/20261210-multitudes_by_yong/)
